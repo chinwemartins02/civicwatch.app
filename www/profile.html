@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - CivicWatch</title>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+      min-height: 100vh;
+    }
+
+    /* ── Header ───────────────────────────────────────────── */
+    header {
+      background-color: #6a0dad;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .header-left:hover { opacity: 0.85; }
+    .header-left img {
+      height: 35px;
+      width: 35px;
+      object-fit: contain;
+    }
+    .header-left span {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    header button {
+      background: #fff;
+      color: #6a0dad;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    header button:hover { background: #f0e0ff; }
+
+    /* ── Main content ─────────────────────────────────────── */
+    main { padding: 20px; max-width: 500px; margin: auto; }
+
+    /* ── Avatar section ───────────────────────────────────── */
+    .avatar-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 100px;
+      height: 100px;
+    }
+
+    #avatarImg {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #6a0dad;
+      background: #e0c8ff;
+    }
+
+    .avatar-placeholder {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #6a0dad;
+      color: #fff;
+      font-size: 36px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #4d007d;
+    }
+
+    .camera-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: #6a0dad;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-name  { font-size: 20px; font-weight: bold; }
+    .user-email { font-size: 14px; color: #888; }
+
+    #photoFileInput { display: none; }
+
+    /* ── Stats row ────────────────────────────────────────── */
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: #fff;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .stat-box h3 { font-size: 22px; color: #6a0dad; margin: 0; }
+    .stat-box p  { font-size: 12px; color: #888; margin: 4px 0 0; }
+
+    /* ── Cards ────────────────────────────────────────────── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      color: #6a0dad;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #f0e6ff;
+      padding-bottom: 8px;
+    }
+
+    label { font-size: 13px; font-weight: bold; color: #555; }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    /* ── Buttons ──────────────────────────────────────────── */
+    .btn-purple {
+      background: #6a0dad;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-purple:hover { background: #4d007d; }
+
+    .btn-danger {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-danger:hover { background: #b02a37; }
+
+    /* ── Feedback messages ────────────────────────────────── */
+    .msg {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: none;
+    }
+    .msg.success { background: #d4edda; color: #155724; display: block; }
+    .msg.error   { background: #f8d7da; color: #721c24; display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left" id="goDashboard">
+    <img src="img/logo.png" alt="CivicWatch Logo">
+    <span style="color:#00ffcc; font-weight:bolder;">CivicWatch</span>
+  </div>
+  <button type="button" id="backBtn">← Back</button>
+</header>
+
+<main>
+
+  <div class="avatar-section">
+    <div class="avatar-wrap">
+      <div class="avatar-placeholder" id="avatarPlaceholder">P</div>
+      <img id="avatarImg" style="display:none;" alt="Profile photo">
+      <button type="button" class="camera-btn" id="changePhotoBtn">📷</button>
+    </div>
+    <div class="user-name"  id="displayNameText">Loading...</div>
+    <div class="user-email" id="emailText"></div>
+    <input type="file" id="photoFileInput" accept="image/*">
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box"><h3 id="totalReports">–</h3><p>My Reports</p></div>
+    <div class="stat-box"><h3 id="resolvedReports">–</h3><p>Resolved</p></div>
+    <div class="stat-box"><h3 id="newReports">–</h3><p>Pending</p></div>
+  </div>
+
+  <div class="card">
+    <h3>✏️ Edit Display Name</h3>
+    <label>Display Name</label>
+    <input type="text" id="displayNameInput">
+    <div class="msg" id="nameMsg"></div>
+    <button type="button" class="btn-purple" id="saveNameBtn">Save Name</button>
+  </div>
+
+  <div class="card">
+    <h3>🔒 Change Password</h3>
+    <input type="password" id="currentPassword" placeholder="Current Password">
+    <input type="password" id="newPassword"     placeholder="New Password">
+    <input type="password" id="confirmPassword" placeholder="Confirm New Password">
+    <div class="msg" id="passMsg"></div>
+    <button type="button" class="btn-purple" id="changePassBtn">Change Password</button>
+  </div>
+
+  <div class="card">
+    <h3>🚪 Logout</h3>
+    <button type="button" class="btn-danger" id="logoutBtn">Logout of CivicWatch</button>
+  </div>
+
+</main>
+
+<script src="cordova.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

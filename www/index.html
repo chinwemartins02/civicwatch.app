@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>CivicWatch - Secure Login</title>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      background: url("img/background.jpg") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .logo-area .logo {
+      width: 90px;
+      margin-bottom: 10px;
+    }
+
+    .logo-area h2 {
+      margin: 5px 0;
+      font-size: 28px;
+      color: #00ffcc;
+    }
+
+    .logo-area .subtitle {
+      font-size: 14px;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .password-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .password-group input[type="password"] {
+      flex: 1;
+    }
+
+    .show-password {
+      font-size: 12px;
+      color: #ccc;
+      margin-left: 10px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .show-password input {
+      margin-right: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      background-color: #0a84ff;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .register-text {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .register-link {
+      color: #00ffcc;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .register-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #eee;
+    }
+
+    @media (min-width: 600px) {
+      .container { width: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo-area">
+      <img src="img/logo.png" alt="CivicWatch Logo" class="logo">
+      <h2>CivicWatch</h2>
+      <p class="subtitle">Community Safety • Real-Time Reporting</p>
+    </div>
+
+    <div class="form-area">
+      <input type="email" id="email" placeholder="Email Address" autocomplete="email">
+
+      <div class="password-group">
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+        <label class="show-password">
+          <input type="checkbox" onclick="togglePassword()"> Show Password
+        </label>
+      </div>
+
+      <button onclick="login()">Login</button>
+
+      <p class="register-text">
+        Don't have an account?
+        <a href="register.html" class="register-link">Register here</a>
+      </p>
+    </div>
+  </div>
+
+  <footer>&copy; Chinwe Martins 2026</footer>
+
+  <script src="cordova.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

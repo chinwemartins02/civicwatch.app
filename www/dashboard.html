@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicWatch Dashboard</title>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <header>
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo">
+      <span style="color:#00ffcc; font-weight:bolder;">CivicWatch</span>
+    </div>
+    <div class="header-right">
+      <div class="profile-icon" id="profileIcon">P</div>
+      <button type="button" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <div class="top-buttons">
+    <button type="button" id="addBtn">Add New Incident</button>
+    <button type="button" id="viewAllBtn">View All Incidents</button>
+    <button type="button" id="myReportsBtn">My Reports</button>
+  </div>
+
+  <div class="category-scroll-wrap">
+    <div class="category-label">Browse by Category</div>
+    <div class="category-tabs" id="categoryTabs">
+      <button class="cat-tab active" data-cat="all">🌐 All</button>
+      <button class="cat-tab" data-cat="Accident">🚗 Accident</button>
+      <button class="cat-tab" data-cat="Fighting">🥊 Fighting</button>
+      <button class="cat-tab" data-cat="Rioting">🔥 Rioting</button>
+      <button class="cat-tab" data-cat="Theft">🔓 Theft</button>
+      <button class="cat-tab" data-cat="Vandalism">🪓 Vandalism</button>
+      <button class="cat-tab" data-cat="Fire">🚒 Fire</button>
+      <button class="cat-tab" data-cat="Flooding">🌊 Flooding</button>
+      <button class="cat-tab" data-cat="Medical">🏥 Medical</button>
+      <button class="cat-tab" data-cat="Other">📌 Other</button>
+    </div>
+  </div>
+
+  <div class="view-label" id="viewLabel">👤 Showing your reports only</div>
+
+  <div class="search-filter">
+    <select id="filter">
+      <option value="all">All Statuses</option>
+      <option value="new">New</option>
+      <option value="in-progress">In Progress</option>
+      <option value="resolved">Resolved</option>
+    </select>
+    <input type="text" id="search" placeholder="Search incidents...">
+  </div>
+
+  <div class="stats">
+    <div class="stat-tile"><h3 id="totalIncidents">0</h3><p>Total</p></div>
+    <div class="stat-tile"><h3 id="nearMe">0</h3><p>Near Me</p></div>
+    <div class="stat-tile"><h3 id="resolvedIncidents">0</h3><p>Resolved</p></div>
+  </div>
+
+  <div class="incident-cards" id="incidentCards"></div>
+
+  <script src="cordova.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

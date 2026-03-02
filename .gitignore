@@ -1,0 +1,15 @@
+# Firebase credentials - never commit this
+www/js/firebase-config.js
+
+# Cordova generated folders
+platforms/
+plugins/
+node_modules/
+
+# Windows files
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
+
